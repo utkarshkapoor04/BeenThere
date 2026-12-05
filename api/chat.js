@@ -4,6 +4,8 @@
 
 const MAX_TURNS = 10;        // how many past messages to send for context
 const MAX_CHARS = 1000;      // longest message a visitor can send
+const FALLBACK = "I can only answer questions about Been There: how mentor circles work, our mentors, and how to join. " +
+  "For anything else, send us a note through the contact form on this page and we'll reply within 48 hours.";
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
@@ -58,8 +60,16 @@ module.exports = async (req, res) => {
     }
 
     const data = await pcRes.json();
-    const answer = (data && data.message && data.message.content) || "Sorry, I couldn't find an answer to that.";
-    return res.status(200).json({ answer });
+
+    // RAG guard: only pass on answers that cite the uploaded Been There document.
+    // No citations = nothing relevant was retrieved, so don't let the model improvise.
+    const grounded = Array.isArray(data.citations) && data.citations.length > 0;
+    if (!grounded || !(data.message && data.message.content)) {
+      return res.status(200).json({ answer: FALLBACK, grounded: false });
+    }
+    // Remove Pinecone's inline citation markers like [1] or [1, 2]
+    const answer = data.message.content.replace(/\s*\[\d+(?:,\s*\d+)*\]/g, '');
+    return res.status(200).json({ answer, grounded: true });
   } catch (err) {
     console.error('Chat failed', err);
     return res.status(502).json({ error: 'The assistant is unavailable right now.' });
