@@ -158,7 +158,7 @@ module.exports = async (req, res) => {
     .slice(-MAX_USER_TURNS);
   // Earlier questions are joined into one message so follow-ups like "and does this replace tests?" keep their context.
   const content = userTurns.length > 1
-    ? `Earlier questions from this visitor: ${userTurns.slice(0, -1).map((q) => `"${q}"`).join(' ')}\nCurrent question: ${question}`
+    ? `For context only, the visitor asked earlier: ${userTurns.slice(0, -1).map((q) => `"${q}"`).join(' ')}\nAnswer only this question: ${question}`
     : question;
 
   // 7. Call Pinecone with a timeout and one retry
