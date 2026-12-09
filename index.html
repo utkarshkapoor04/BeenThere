@@ -7,7 +7,9 @@
 <meta name="description" content="Been There runs small mentor circles that connect Class 9–11 students with professionals who've walked the path they're curious about.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-tokens.css">
+<link rel="stylesheet" href="components.css">
 <style>
   :root{
     --ink:#1d2b4f; --ink-soft:#4a5675; --sun:#f2a541; --sun-soft:#fff3e0;
@@ -124,6 +126,44 @@
   .chat-form input{flex:1;padding:10px 12px}
   .chat-form button{background:var(--sun);color:var(--ink);border:none;border-radius:12px;padding:0 16px;font-weight:700;cursor:pointer}
   .chat-form button[disabled]{opacity:.5;cursor:wait}
+  /* ---- Hero (design system v1) ---- */
+  .bt-hero{display:grid;grid-template-columns:1fr;grid-template-areas:"copy" "visual" "facts";gap:var(--space-7);align-items:center;padding:var(--space-6) 0 var(--space-9)}
+  .bt-hero__copy{grid-area:copy}.bt-hero__visual{grid-area:visual}.bt-hero__facts{grid-area:facts}
+  .bt-hero__copy{max-width:36rem}
+  .bt-hero .bt-eyebrow{display:block;margin-bottom:var(--space-4)}
+  .bt-hero__title{margin:0 0 var(--space-5);text-wrap:balance}
+  .bt-hero__lead{margin:0 0 var(--space-6);max-width:32rem}
+  .bt-hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4) var(--space-6)}
+  .bt-hero__facts{list-style:none;padding:0;margin:0;max-width:36rem;align-self:start;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4);border-top:var(--border-hairline);padding-top:var(--space-5)}
+  .bt-hero__facts li{font-size:var(--text-small);line-height:1.4;color:var(--color-text-muted)}
+  .bt-hero__facts b{display:block;font:var(--weight-semibold) 1.5rem/1.1 var(--font-display);color:var(--color-text);margin-bottom:var(--space-1)}
+  .bt-hero__visual{position:relative;width:100%;max-width:440px;aspect-ratio:1;margin-inline:auto}
+  .bt-hero__ring{position:absolute;inset:12%;border:2px dashed var(--bt-marigold-500);border-radius:50%}
+  .bt-hero__slot{position:absolute;width:22%;aspect-ratio:1;border-radius:50%;padding:0;font-size:11px;box-shadow:var(--shadow-md)}
+  .bt-hero__slot.bt-placeholder::before{content:none}
+  .bt-hero__slot--mentor{width:40%;left:30%;top:30%;font-size:13px;border-color:var(--color-text-accent)}
+  .bt-hero__slot--s1{left:39%;top:1%}
+  .bt-hero__slot--s2{right:1%;top:28%}
+  .bt-hero__slot--s3{right:12%;bottom:4%}
+  .bt-hero__slot--s4{left:1%;top:28%}
+  .bt-hero__slot--you{left:12%;bottom:4%;display:grid;place-items:center;background:var(--color-energy-soft);border:2px dashed var(--color-energy);color:var(--color-text-energy);font:var(--weight-bold) 1.125rem/1 var(--font-display);box-shadow:none}
+  .bt-hero__tag{position:absolute;left:50%;top:66%;transform:translateX(-50%) rotate(-3deg);white-space:nowrap}
+  .bt-hero .bt-link{display:inline-block;padding:var(--space-3) 0}
+  @media (min-width:768px){
+    .bt-hero{grid-template-columns:1.1fr .9fr;grid-template-areas:"copy visual" "facts visual";column-gap:var(--space-6)}
+    .bt-hero__copy{align-self:end}
+  }
+  @media (min-width:1024px){
+    .bt-hero{grid-template-columns:1.1fr .9fr;grid-template-areas:"copy visual" "facts visual";column-gap:var(--space-8);row-gap:var(--space-7);padding:var(--space-8) 0 var(--space-9)}
+    .bt-hero__copy{align-self:end}
+    .bt-hero__visual{max-width:480px}
+  }
+  @media (max-width:479px){
+    .bt-hero__facts{grid-template-columns:1fr;gap:var(--space-3)}
+    .bt-hero__facts li{display:flex;gap:var(--space-3);align-items:baseline}
+    .bt-hero__facts b{display:inline;font-size:1.125rem;margin:0;white-space:nowrap}
+    .bt-hero__visual{max-width:300px}
+  }
 </style>
 </head>
 <body>
@@ -134,20 +174,30 @@
     <a href="#contact" class="btn sun">Join a circle</a>
   </nav>
 
-  <header class="hero">
-    <div>
-      <span class="eyebrow">Mentor circles for Class 9–11</span>
-      <h1>Pick your path with people who've <em>been there</em>.</h1>
-      <p>Small-group circles where students talk honestly with professionals who actually do the jobs they're curious about, before choosing a stream, a college or a career.</p>
-      <div class="cta">
-        <a href="#contact" class="btn">Get early access</a>
-        <a href="#how" class="btn ghost">How it works</a>
+  <header class="bt-hero" aria-labelledby="hero-title">
+    <div class="bt-hero__copy">
+      <span class="bt-eyebrow">Mentor circles for Class 9–11 students</span>
+      <h1 id="hero-title" class="bt-display bt-hero__title">Meet <span class="bt-highlight">the job</span> before you choose it.</h1>
+      <p class="bt-lead bt-hero__lead">Been There puts you in a small circle with a working professional, so you can ask what a career is really like. Honest conversations, not aptitude tests or lectures.</p>
+      <div class="bt-hero__actions">
+        <a href="#contact" class="bt-btn bt-btn--pop bt-btn--lg" data-role="student">Join a circle</a>
+        <a href="#contact" class="bt-link" data-role="mentor">Become a mentor</a>
       </div>
     </div>
-    <div class="circle-art" aria-hidden="true">
-      <div class="ring"></div>
-      <div class="core">One mentor.<br>Five students.<br>Real answers.</div>
-      <div class="dot d1">🧑‍💼</div><div class="dot d2">🎨</div><div class="dot d3">⚖️</div><div class="dot d4">💻</div><div class="dot d5">🩺</div>
+    <ul class="bt-hero__facts">
+        <li><b>Up to 5</b> students in each circle</li>
+        <li><b>1</b> professional who does the work</li>
+        <li><b>Real</b> conversations, not tests</li>
+    </ul>
+    <div class="bt-hero__visual" aria-hidden="true">
+      <div class="bt-hero__ring"></div>
+      <div class="bt-hero__slot bt-hero__slot--mentor bt-placeholder">Mentor photo</div>
+      <span class="bt-sticker bt-hero__tag">Works in the field</span>
+      <div class="bt-hero__slot bt-hero__slot--s1 bt-placeholder">Student</div>
+      <div class="bt-hero__slot bt-hero__slot--s2 bt-placeholder">Student</div>
+      <div class="bt-hero__slot bt-hero__slot--s3 bt-placeholder">Student</div>
+      <div class="bt-hero__slot bt-hero__slot--s4 bt-placeholder">Student</div>
+      <div class="bt-hero__slot bt-hero__slot--you">You?</div>
     </div>
   </header>
 </div>
@@ -363,6 +413,13 @@
     chatForm.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
     if (chips) chips.addEventListener('click', (e) => { if (e.target.matches('.chip-q')) ask(e.target.textContent); });
   })();
+</script>
+<script>
+  // Hero pathways: pre-select the role in the contact form
+  document.querySelectorAll('a[data-role]').forEach((a) => a.addEventListener('click', () => {
+    const sel = document.getElementById('role');
+    if (sel) sel.value = a.dataset.role;
+  }));
 </script>
 </body>
 </html>
