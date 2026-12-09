@@ -1,0 +1,162 @@
+/* =====================================================================
+   Been There design tokens  ·  v1.0  ·  Dec 2026
+   Direction: "All three" blend
+     A · Editorial   → typography, whitespace, numbered labels, hairline rules
+     B · Human       → navy + marigold brand, real photography, warm surfaces
+     C · Playful     → terracotta energy + "pop" shadow, in small doses, student-facing only
+   Plain CSS custom properties: no build step, no dependencies (matches the
+   existing single-file site). Not yet linked from index.html; see DESIGN-SYSTEM.md.
+   ===================================================================== */
+
+:root {
+  /* ---------- 1. Brand palette (raw values: don't use directly in components) ---------- */
+  --bt-navy-900: #14203D;
+  --bt-navy-800: #1D2B4F;   /* brand ink */
+  --bt-navy-600: #34456F;
+  --bt-slate-600: #4A5675;  /* secondary text: 7.1:1 on paper */
+  --bt-slate-500: #5F6A85;  /* tertiary text / placeholders: 5.3:1 on paper */
+  --bt-marigold-600: #E0902A;
+  --bt-marigold-500: #F2A541; /* CTA fill only: never as text on light backgrounds */
+  --bt-marigold-100: #FFF3E0;
+  --bt-amber-700: #9A5A08;  /* amber for TEXT: 5.3:1 on paper */
+  --bt-terracotta-600: #B4472F; /* energy accent (text-safe: 5.3:1) */
+  --bt-terracotta-100: #FBE9E4;
+  --bt-sage-700: #2F6048;
+  --bt-sage-100: #E6EFE8;   /* calm parent surfaces */
+  --bt-sky-100: #EEF3FF;    /* alternating section background */
+  --bt-paper: #FFFCF7;      /* page background */
+  --bt-white: #FFFFFF;
+  --bt-stone-200: #E7E2D6;  /* hairlines, card borders */
+  --bt-stone-500: #8A8478;  /* input borders: 3.6:1, meets WCAG 1.4.11 */
+
+  /* ---------- 2. Semantic colour tokens (use these in components) ---------- */
+  --color-bg: var(--bt-paper);
+  --color-surface: var(--bt-white);
+  --color-surface-alt: var(--bt-sky-100);
+  --color-surface-calm: var(--bt-sage-100);
+  --color-surface-warm: var(--bt-marigold-100);
+  --color-surface-inverse: var(--bt-navy-800);
+
+  --color-text: var(--bt-navy-800);
+  --color-text-muted: var(--bt-slate-600);
+  --color-text-subtle: var(--bt-slate-500);
+  --color-text-inverse: var(--bt-white);
+  --color-text-accent: var(--bt-amber-700);   /* highlighted words, links on light */
+  --color-text-energy: var(--bt-terracotta-600);
+
+  --color-primary: var(--bt-navy-800);        /* secondary buttons, nav, headings */
+  --color-on-primary: var(--bt-white);
+  --color-cta: var(--bt-marigold-500);        /* primary CTA fill */
+  --color-cta-hover: var(--bt-marigold-600);
+  --color-on-cta: var(--bt-navy-800);         /* 6.8:1 */
+  --color-energy: var(--bt-terracotta-600);   /* stickers, playful marks */
+  --color-energy-soft: var(--bt-terracotta-100);
+
+  --color-border: var(--bt-stone-200);
+  --color-border-strong: var(--bt-stone-500);
+  --color-focus: var(--bt-navy-800);
+  --color-focus-halo: var(--bt-marigold-500);
+
+  --color-success: #1F7A4D;
+  --color-success-bg: #E7F4EC;
+  --color-error: #B3261E;
+  --color-error-bg: #FCEBEA;
+  --color-warning: var(--bt-amber-700);
+  --color-warning-bg: var(--bt-marigold-100);
+
+  /* ---------- 3. Typography ---------- */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;   /* A: headlines, quotes */
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Fluid scale: min at 375px → max at 1440px */
+  --text-display: clamp(2.5rem, 1.83rem + 2.86vw, 4.25rem);   /* 40 → 68 */
+  --text-h1: clamp(2.125rem, 1.65rem + 2.03vw, 3.375rem);     /* 34 → 54 */
+  --text-h2: clamp(1.75rem, 1.42rem + 1.41vw, 2.625rem);      /* 28 → 42 */
+  --text-h3: clamp(1.25rem, 1.11rem + 0.59vw, 1.625rem);      /* 20 → 26 */
+  --text-quote: clamp(1.375rem, 1.18rem + 0.82vw, 1.875rem);  /* 22 → 30 */
+  --text-lead: clamp(1.125rem, 1.06rem + 0.23vw, 1.25rem);    /* 18 → 20 */
+  --text-body: 1.0625rem;   /* 17px */
+  --text-small: 0.9375rem;  /* 15px */
+  --text-caption: 0.8125rem;/* 13px: captions, legal only */
+  --text-label: 0.8125rem;  /* 13px uppercase eyebrow, tracking below */
+
+  --leading-tight: 1.08;
+  --leading-heading: 1.18;
+  --leading-body: 1.6;
+  --tracking-label: 0.09em;
+  --tracking-display: -0.015em;
+
+  /* ---------- 4. Spacing (4px base) ---------- */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --space-10: 8rem;    /* 128 */
+  --section-y: clamp(4rem, 2.94rem + 4.51vw, 7rem); /* 64 → 112 */
+
+  /* ---------- 5. Grid and containers ---------- */
+  --container-wide: 1320px;     /* hero, full-bleed photo rows */
+  --container: 1160px;          /* default content */
+  --container-narrow: 720px;    /* reading: parent guide, FAQ, policies */
+  --gutter-page: clamp(1.25rem, 0.81rem + 1.88vw, 3rem); /* side padding 20 → 48 */
+  --grid-cols-mobile: 4;
+  --grid-cols-tablet: 8;
+  --grid-cols-desktop: 12;
+  --grid-gap: clamp(1rem, 0.65rem + 1.5vw, 2rem);        /* 16 → 32 */
+
+  /* ---------- 6. Radii ---------- */
+  --radius-xs: 4px;    /* tags inside dense UI */
+  --radius-sm: 8px;    /* small controls */
+  --radius-md: 12px;   /* inputs */
+  --radius-lg: 20px;   /* cards, photos */
+  --radius-xl: 28px;   /* feature panels */
+  --radius-pill: 999px;/* buttons, chips */
+
+  /* ---------- 7. Shadows and borders ---------- */
+  --border-hairline: 1px solid var(--color-border);
+  --border-input: 1.5px solid var(--color-border-strong);
+  --shadow-sm: 0 1px 2px rgba(20, 32, 61, 0.06);
+  --shadow-md: 0 8px 24px rgba(20, 32, 61, 0.08);
+  --shadow-lg: 0 20px 48px rgba(20, 32, 61, 0.12);
+  --shadow-pop: 4px 4px 0 var(--bt-navy-800);   /* C: student CTAs + stickers only */
+  --focus-ring: 0 0 0 3px var(--bt-white), 0 0 0 6px var(--color-focus);
+
+  /* ---------- 8. Motion ---------- */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ---------- 9. Component sizing ---------- */
+  --control-h-sm: 40px;
+  --control-h-md: 48px;   /* default: meets 44px touch target */
+  --control-h-lg: 56px;
+  --nav-h: 72px;
+  --nav-h-mobile: 64px;
+  --z-nav: 50;
+  --z-chat: 60;
+  --z-overlay: 70;
+}
+
+/* ---------- 12. Breakpoints (mobile-first; CSS can't use vars in media queries) ----------
+   --bp-sm: 480px   large phones
+   --bp-md: 768px   tablets
+   --bp-lg: 1024px  small laptops / tablet landscape
+   --bp-xl: 1280px  desktop
+   --bp-2xl: 1440px wide desktop
+   Use: @media (min-width: 768px) { … }                                                   */
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; }
+}
