@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Been There · Design system reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--color-bg);color:var(--color-text);font-family:var(--font-body);font-size:var(--text-body);line-height:var(--leading-body)}
+  .sg-block{margin-bottom:var(--space-8)}
+  .sg-title{font:var(--weight-semibold) var(--text-label)/1 var(--font-body);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--color-text-subtle);margin-bottom:var(--space-5);padding-bottom:var(--space-3);border-bottom:var(--border-hairline)}
+  .sg-row{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center}
+  .sw{width:150px}.sw div{height:72px;border-radius:var(--radius-md);border:var(--border-hairline)}.sw p{font-size:var(--text-caption);margin-top:6px;line-height:1.35}.sw b{display:block}
+  .cols{display:grid;gap:var(--space-6);grid-template-columns:1fr}
+  @media(min-width:768px){.cols{grid-template-columns:repeat(3,1fr)}.cols-2{grid-template-columns:1fr 1fr}}
+  .space-bar{height:16px;background:var(--bt-marigold-500);border-radius:2px}
+  code{font-size:.8em;background:var(--color-surface-alt);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<a class="bt-skip" href="#main">Skip to content</a>
+<header class="bt-nav is-scrolled">
+  <div class="bt-container bt-nav__inner">
+    <a class="bt-nav__logo" href="#">Been<span>There</span></a>
+    <ul class="bt-nav__links">
+      <li><a href="#">How it works</a></li><li><a href="#" aria-current="true">For parents</a></li><li><a href="#">For mentors</a></li><li><a href="#">FAQ</a></li>
+    </ul>
+    <div class="sg-row" style="gap:var(--space-2)">
+      <a class="bt-btn bt-btn--primary bt-btn--sm" href="#">Join a circle</a>
+      <button class="bt-nav__menu-btn" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="bt-container" style="padding-block:var(--space-8)">
+  <span class="bt-eyebrow">Design system v1.0 · All-three blend</span>
+  <h1 class="bt-h1" style="margin:var(--space-3) 0 var(--space-4)">Been There design system</h1>
+  <p class="bt-lead" style="max-width:44rem">Editorial type (A), real people and the navy-and-marigold brand (B), and small doses of energy for students (C). This page is a reference, not part of the website.</p>
+
+  <section class="sg-block" style="margin-top:var(--space-8)">
+    <h2 class="sg-title">1–2 · Colour</h2>
+    <div class="sg-row">
+      <div class="sw"><div style="background:var(--bt-navy-800)"></div><p><b>Navy 800</b>#1D2B4F · text, primary</p></div>
+      <div class="sw"><div style="background:var(--bt-marigold-500)"></div><p><b>Marigold 500</b>#F2A541 · CTA fill only</p></div>
+      <div class="sw"><div style="background:var(--bt-amber-700)"></div><p><b>Amber 700</b>#9A5A08 · accent text</p></div>
+      <div class="sw"><div style="background:var(--bt-terracotta-600)"></div><p><b>Terracotta 600</b>#B4472F · energy</p></div>
+      <div class="sw"><div style="background:var(--bt-slate-600)"></div><p><b>Slate 600</b>#4A5675 · muted text</p></div>
+      <div class="sw"><div style="background:var(--bt-paper)"></div><p><b>Paper</b>#FFFCF7 · page</p></div>
+      <div class="sw"><div style="background:var(--bt-sky-100)"></div><p><b>Sky 100</b>#EEF3FF · alt section</p></div>
+      <div class="sw"><div style="background:var(--bt-sage-100)"></div><p><b>Sage 100</b>#E6EFE8 · parent calm</p></div>
+      <div class="sw"><div style="background:var(--bt-marigold-100)"></div><p><b>Marigold 100</b>#FFF3E0 · warm</p></div>
+      <div class="sw"><div style="background:var(--bt-stone-500)"></div><p><b>Stone 500</b>#8A8478 · input border</p></div>
+    </div>
+  </section>
+
+  <section class="sg-block">
+    <h2 class="sg-title">3 · Typography</h2>
+    <p class="bt-display">Talk to people who’ve <span class="bt-highlight">been there.</span></p>
+    <p class="bt-h2" style="margin-top:var(--space-5)">H2 · How a circle works</p>
+    <p class="bt-h3" style="margin-top:var(--space-3)">H3 · Ask everything</p>
+    <p class="bt-lead" style="margin-top:var(--space-3);max-width:40rem">Lead · Small-group circles where students talk honestly with professionals who do the jobs they’re curious about.</p>
+    <p style="margin-top:var(--space-3);max-width:40rem">Body 17px · Over a few sessions you learn what the work involves, how they got there, and what they’d do differently.</p>
+    <p class="bt-eyebrow bt-eyebrow--numbered" data-num="02" style="margin-top:var(--space-5)">How it works</p>
+    <blockquote class="bt-quote" style="margin-top:var(--space-5);max-width:36rem">“Quote style for real stories, set in Fraunces italic.”<cite>Name, role · placeholder</cite></blockquote>
+  </section>
+
+  <section class="sg-block">
+    <h2 class="sg-title">4–5 · Spacing and grid</h2>
+    <div class="sg-row" style="align-items:flex-end">
+      <div><div class="space-bar" style="width:4px"></div><code>1·4</code></div><div><div class="space-bar" style="width:8px"></div><code>2·8</code></div><div><div class="space-bar" style="width:12px"></div><code>3·12</code></div><div><div class="space-bar" style="width:16px"></div><code>4·16</code></div><div><div class="space-bar" style="width:24px"></div><code>5·24</code></div><div><div class="space-bar" style="width:32px"></div><code>6·32</code></div><div><div class="space-bar" style="width:48px"></div><code>7·48</code></div><div><div class="space-bar" style="width:64px"></div><code>8·64</code></div><div><div class="space-bar" style="width:96px"></div><code>9·96</code></div><div><div class="space-bar" style="width:128px"></div><code>10·128</code></div>
+    </div>
+    <p class="bt-help" style="margin-top:var(--space-4)">Containers: wide 1320 · default 1160 · narrow 720. Columns: 4 mobile · 8 tablet · 12 desktop. Section padding 64 → 112.</p>
+  </section>
+
+  <section class="sg-block">
+    <h2 class="sg-title">8 · Buttons and states</h2>
+    <div class="sg-row">
+      <a class="bt-btn bt-btn--primary" href="#">Join a circle</a>
+      <a class="bt-btn bt-btn--secondary" href="#">Become a mentor</a>
+      <a class="bt-btn bt-btn--dark" href="#">For parents</a>
+      <a class="bt-btn bt-btn--pop" href="#">Find my circle</a>
+      <a class="bt-link" href="#">Read the parent guide</a>
+    </div>
+    <div class="sg-row" style="margin-top:var(--space-4)">
+      <a class="bt-btn bt-btn--primary bt-btn--lg" href="#">Large 56</a>
+      <a class="bt-btn bt-btn--primary" href="#">Default 48</a>
+      <a class="bt-btn bt-btn--primary bt-btn--sm" href="#">Small 40</a>
+      <button class="bt-btn bt-btn--primary is-loading" aria-busy="true">Sending</button>
+      <button class="bt-btn bt-btn--primary" disabled>Disabled</button>
+      <a class="bt-btn bt-btn--primary" href="#" style="box-shadow:var(--focus-ring)">Focus ring</a>
+    </div>
+  </section>
+
+  <section class="sg-block">
+    <h2 class="sg-title">9 · Cards, people and placeholders</h2>
+    <div class="cols">
+      <div class="bt-card"><span class="bt-badge">Info card</span><p class="bt-h3" style="margin:var(--space-3) 0 var(--space-2)">Small, supervised groups</p><p class="bt-help">Plain surface with a hairline border. For facts.</p></div>
+      <div class="bt-card bt-card--calm"><span class="bt-eyebrow">For parents</span><p class="bt-h3" style="margin:var(--space-3) 0 var(--space-2)">How circles stay safe</p><p class="bt-help">Calm sage surface for reassurance content.</p></div>
+      <div class="bt-card bt-card--raised bt-card--interactive" tabindex="0"><span class="bt-sticker bt-sticker--energy">new field</span><p class="bt-h3" style="margin:var(--space-3) 0 var(--space-2)">Aviation</p><p class="bt-help">Raised, interactive card. Hover lifts.</p></div>
+    </div>
+    <div class="cols" style="margin-top:var(--space-6)">
+      <figure class="bt-portrait"><div class="bt-portrait__img bt-placeholder">Mentor photo · 4:5</div><figcaption><b>Mentor name</b>Role · company · years (to verify)</figcaption></figure>
+      <div class="bt-story"><div class="bt-story__photo bt-placeholder">Story photo · 4:3</div><p class="bt-quote" style="font-size:1.25rem">“A real story, approved by the person.”</p><p class="bt-story__person">Name<span class="bt-story__role">Role · placeholder</span></p></div>
+      <div><div class="bt-step"><div class="bt-step__num">01</div><p class="bt-step__title">Pick a field</p><p class="bt-help">Numbered step (A), hairline on top.</p></div>
+        <ul class="bt-trust" style="padding:0;margin-top:var(--space-6)"><li>Trust strip item</li><li>Only verified facts</li></ul></div>
+    </div>
+  </section>
+
+  <section class="sg-block">
+    <h2 class="sg-title">10 · Forms</h2>
+    <div class="cols cols-2" style="max-width:860px">
+      <div style="display:grid;gap:var(--space-5)">
+        <div class="bt-segmented" role="group" aria-label="I am a"><button aria-pressed="true">Student</button><button aria-pressed="false">Parent</button><button aria-pressed="false">Mentor</button></div>
+        <div class="bt-field"><label class="bt-label" for="sg-n">Your name</label><input class="bt-input" id="sg-n" placeholder="e.g. Riya"></div>
+        <div class="bt-field"><label class="bt-label" for="sg-e">Email</label><input class="bt-input" id="sg-e" value="riya@" aria-invalid="true" aria-describedby="sg-ee"><p class="bt-error" id="sg-ee">Enter a full email, like name@gmail.com</p></div>
+        <div class="bt-field"><label class="bt-label" for="sg-c">Class</label><select class="bt-select" id="sg-c"><option>Class 10</option></select></div>
+      </div>
+      <div style="display:grid;gap:var(--space-5);align-content:start">
+        <div class="bt-field"><label class="bt-label" for="sg-p">WhatsApp number <span class="bt-optional">(optional)</span></label><input class="bt-input" id="sg-p" placeholder="+91" aria-describedby="sg-ph"><p class="bt-help" id="sg-ph">Only used to arrange your circle.</p></div>
+        <div class="bt-field"><label class="bt-label" for="sg-d">Disabled</label><input class="bt-input" id="sg-d" disabled value="Not editable"></div>
+        <label class="bt-check"><input type="checkbox"> A parent or guardian has agreed to me signing up.</label>
+        <div class="bt-alert bt-alert--success" role="status">Thanks! Check your inbox for a confirmation email.</div>
+        <div class="bt-chip-row sg-row"><button class="bt-chip" aria-pressed="true">Design</button><button class="bt-chip" aria-pressed="false">Law</button><button class="bt-chip" aria-pressed="false">Aviation</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sg-block">
+    <h2 class="sg-title">Accordion</h2>
+    <div class="bt-accordion bt-container--narrow" style="padding:0">
+      <details open><summary>Who can join a circle?</summary><div class="bt-accordion__body">Students in Class 9, 10 and 11 who want to explore a career before committing to a stream or college.</div></details>
+      <details><summary>How much does it cost?</summary><div class="bt-accordion__body">Pricing will be shared with early sign-ups.</div></details>
+    </div>
+  </section>
+</main>
+
+<footer class="bt-footer">
+  <div class="bt-container">
+    <div class="bt-footer__grid">
+      <div><a class="bt-nav__logo" href="#" style="color:#fff">Been<span style="color:var(--bt-marigold-500)">There</span></a><p style="margin-top:var(--space-3);max-width:28rem">Career guidance from people who’ve been there.</p></div>
+      <div><p class="bt-footer__title">Explore</p><ul class="bt-footer__list"><li><a href="#">How it works</a></li><li><a href="#">FAQ</a></li></ul></div>
+      <div><p class="bt-footer__title">Join</p><ul class="bt-footer__list"><li><a href="#">Students</a></li><li><a href="#">Parents</a></li><li><a href="#">Mentors</a></li></ul></div>
+      <div><p class="bt-footer__title">Contact</p><ul class="bt-footer__list"><li><a href="#">Contact form</a></li><li><a href="#">Privacy policy (to write)</a></li></ul></div>
+    </div>
+    <p class="bt-footer__legal">© 2026 Been There</p>
+  </div>
+</footer>
+</body>
+</html>

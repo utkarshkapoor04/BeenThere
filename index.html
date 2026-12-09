@@ -7,7 +7,9 @@
 <meta name="description" content="Been There runs small mentor circles that connect Class 9–11 students with professionals who've walked the path they're curious about.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-tokens.css">
+<link rel="stylesheet" href="components.css">
 <style>
   :root{
     --ink:#1d2b4f; --ink-soft:#4a5675; --sun:#f2a541; --sun-soft:#fff3e0;
@@ -22,7 +24,7 @@
 
   nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
   .logo{font-family:Fraunces,serif;font-weight:700;font-size:1.4rem;text-decoration:none}
-  .logo span{color:var(--sun)}
+  .logo span{color:var(--color-text-accent)}
   .btn{display:inline-block;background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;
        text-decoration:none;font-weight:600;border:none;cursor:pointer;font-size:1rem;transition:transform .15s}
   .btn:hover{transform:translateY(-2px)}
@@ -124,6 +126,68 @@
   .chat-form input{flex:1;padding:10px 12px}
   .chat-form button{background:var(--sun);color:var(--ink);border:none;border-radius:12px;padding:0 16px;font-weight:700;cursor:pointer}
   .chat-form button[disabled]{opacity:.5;cursor:wait}
+  /* ---- Hero (design system v1.1: playful) ---- */
+  .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .bt-hero{display:grid;grid-template-columns:1fr;grid-template-areas:"copy" "try" "facts";gap:var(--space-7);align-items:center;padding:var(--space-6) 0 var(--space-9)}
+  .bt-hero__copy{grid-area:copy;max-width:37rem}.bt-try{grid-area:try}.bt-hero__facts{grid-area:facts}
+  .bt-hero .bt-eyebrow{display:block;margin-bottom:var(--space-4)}
+  .bt-hero__title{margin:0 0 var(--space-5)}
+  .bt-swap{position:relative;display:table;color:var(--color-text-energy);white-space:nowrap}
+  .bt-swap__word{display:inline-block;transition:transform var(--duration-slow) var(--ease-out),opacity var(--duration-slow) var(--ease-out)}
+  .bt-swap__word.is-out{transform:translateY(-.35em);opacity:0}
+  .bt-swap__word.is-in{transform:translateY(.35em);opacity:0;transition:none}
+  .bt-swap__squiggle{position:absolute;left:0;right:0;bottom:-.12em;width:100%;height:.22em;color:var(--bt-marigold-500)}
+  .bt-hero__lead{margin:0 0 var(--space-6);max-width:33rem}
+  .bt-hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4) var(--space-6)}
+  .bt-hero .bt-link{display:inline-block;padding:var(--space-3) 0}
+  .bt-hero__facts{list-style:none;padding:var(--space-5) 0 0;margin:0;max-width:37rem;align-self:start;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4);border-top:var(--border-hairline)}
+  .bt-hero__facts li{font-size:var(--text-small);line-height:1.4;color:var(--color-text-muted)}
+  .bt-hero__facts b{display:block;font:var(--weight-semibold) 1.5rem/1.1 var(--font-display);color:var(--color-text);margin-bottom:var(--space-1)}
+
+  .bt-try{position:relative;background:var(--color-surface-alt);border-radius:var(--radius-xl);padding:var(--space-6) var(--space-5) var(--space-5);width:100%;max-width:500px;justify-self:center;min-width:0}
+  .bt-try__head{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-4)}
+  .bt-try__title{margin:0;font:var(--weight-semibold) var(--text-h3)/1.2 var(--font-display);color:var(--color-text)}
+  .bt-try__sticker{transform:rotate(6deg);white-space:nowrap;flex:none}
+  .bt-try__chips{display:flex;gap:var(--space-2);overflow-x:auto;padding:4px 4px 10px;margin:0 -4px var(--space-4);scrollbar-width:thin;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .bt-try__chips .bt-chip{flex:none}
+  .bt-deck{position:relative;height:210px;margin:var(--space-2) var(--space-2) var(--space-5)}
+  .bt-deck__card{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;text-align:left;padding:var(--space-5);
+    border:2px solid var(--bt-navy-800);border-radius:var(--radius-lg);background:var(--color-surface);color:var(--color-text);cursor:pointer;
+    font:var(--weight-semibold) clamp(1.25rem,1.1rem + .6vw,1.5rem)/1.3 var(--font-display);
+    transition:transform var(--duration-slow) var(--ease-out),opacity var(--duration-slow) var(--ease-out),box-shadow var(--duration-base) var(--ease-out)}
+  .bt-deck__card small{font:var(--weight-semibold) var(--text-caption)/1 var(--font-body);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--color-text-accent)}
+  .bt-deck__card[data-pos="0"]{z-index:3;transform:rotate(-1.5deg);box-shadow:var(--shadow-pop)}
+  .bt-deck__card[data-pos="0"]:hover{transform:rotate(-2.5deg) translateY(-3px);box-shadow:6px 6px 0 var(--bt-navy-800)}
+  .bt-deck__card[data-pos="0"]:focus-visible{outline:none;box-shadow:var(--shadow-pop),var(--focus-ring)}
+  .bt-deck__card[data-pos="1"]{z-index:2;transform:rotate(3deg) translate(10px,6px);background:var(--color-surface-warm)}
+  .bt-deck__card[data-pos="2"]{z-index:1;transform:rotate(-5deg) translate(-8px,10px);background:var(--color-energy-soft)}
+  .bt-deck__card[data-pos="1"] *,.bt-deck__card[data-pos="2"] *{visibility:hidden}
+  .bt-deck__card.is-leaving{transform:translateX(115%) rotate(14deg)!important;opacity:0}
+  .bt-try__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3)}
+  .bt-try__next{min-height:44px;padding:0 var(--space-4);border:1.5px solid var(--color-primary);border-radius:var(--radius-pill);background:var(--color-surface);color:var(--color-text);font:var(--weight-semibold) var(--text-small)/1 var(--font-body);cursor:pointer;transition:background-color var(--duration-base) var(--ease-out)}
+  .bt-try__next:hover{background:var(--color-primary);color:var(--color-on-primary)}
+  .bt-try__next:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+  @media (min-width:768px){
+    .bt-try__chips{flex-wrap:wrap;overflow:visible;padding-bottom:4px;-webkit-mask-image:none;mask-image:none}
+    .bt-hero{grid-template-columns:1.05fr .95fr;grid-template-areas:"copy try" "facts try";column-gap:var(--space-6)}
+    .bt-hero__copy{align-self:end}
+    .bt-try{align-self:center}
+  }
+  @media (min-width:1024px){
+    .bt-hero{column-gap:var(--space-8);row-gap:var(--space-7);padding:var(--space-8) 0 var(--space-9)}
+    .bt-try{padding:var(--space-7) var(--space-6) var(--space-6)}
+    .bt-deck{height:230px}
+  }
+  @media (max-width:479px){
+    .bt-hero__facts{grid-template-columns:1fr;gap:var(--space-3)}
+    .bt-hero__facts li{display:flex;gap:var(--space-3);align-items:baseline}
+    .bt-hero__facts b{display:inline;font-size:1.125rem;margin:0;white-space:nowrap}
+    .bt-deck{height:190px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .bt-swap__word,.bt-deck__card{transition:none}
+    .bt-deck__card.is-leaving{transform:none!important;opacity:1}
+  }
 </style>
 </head>
 <body>
@@ -134,20 +198,46 @@
     <a href="#contact" class="btn sun">Join a circle</a>
   </nav>
 
-  <header class="hero">
-    <div>
-      <span class="eyebrow">Mentor circles for Class 9–11</span>
-      <h1>Pick your path with people who've <em>been there</em>.</h1>
-      <p>Small-group circles where students talk honestly with professionals who actually do the jobs they're curious about, before choosing a stream, a college or a career.</p>
-      <div class="cta">
-        <a href="#contact" class="btn">Get early access</a>
-        <a href="#how" class="btn ghost">How it works</a>
+  <header class="bt-hero" aria-labelledby="hero-title">
+    <div class="bt-hero__copy">
+      <span class="bt-eyebrow">Mentor circles for Class 9–11 students</span>
+      <h1 id="hero-title" class="bt-display bt-hero__title">Talk to <span class="bt-swap" aria-hidden="true"><span class="bt-swap__word" id="hero-word">a pilot</span><svg class="bt-swap__squiggle" viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M2 9 Q 20 2, 38 8 T 74 8 T 110 8 T 146 8 T 198 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><span class="visually-hidden">a working professional</span> before you pick a stream.</h1>
+      <p class="bt-lead bt-hero__lead">Been There puts you in a small circle with someone who does the job you're curious about. Ask them anything. Honest conversations, not aptitude tests or lectures.</p>
+      <div class="bt-hero__actions">
+        <a href="#contact" class="bt-btn bt-btn--pop bt-btn--lg" data-role="student">Join a circle</a>
+        <a href="#contact" class="bt-link" data-role="mentor">Become a mentor</a>
       </div>
     </div>
-    <div class="circle-art" aria-hidden="true">
-      <div class="ring"></div>
-      <div class="core">One mentor.<br>Five students.<br>Real answers.</div>
-      <div class="dot d1">🧑‍💼</div><div class="dot d2">🎨</div><div class="dot d3">⚖️</div><div class="dot d4">💻</div><div class="dot d5">🩺</div>
+    <ul class="bt-hero__facts">
+      <li><b>Up to 5</b> students in each circle</li>
+      <li><b>1</b> professional who does the work</li>
+      <li><b>0</b> lectures or sales pitches</li>
+    </ul>
+    <div class="bt-try" aria-labelledby="try-title">
+      <div class="bt-try__head">
+        <p class="bt-try__title" id="try-title">What would you ask?</p>
+        <span class="bt-sticker bt-sticker--energy bt-try__sticker">try it</span>
+      </div>
+      <div class="bt-try__chips" role="group" aria-label="Pick a field">
+        <button type="button" class="bt-chip" data-i="0">Design</button>
+        <button type="button" class="bt-chip" data-i="1">Law</button>
+        <button type="button" class="bt-chip" data-i="2">Medicine</button>
+        <button type="button" class="bt-chip" data-i="3">Engineering</button>
+        <button type="button" class="bt-chip" data-i="4">Aviation</button>
+        <button type="button" class="bt-chip" data-i="5">Civil services</button>
+        <button type="button" class="bt-chip" data-i="6">Finance</button>
+        <button type="button" class="bt-chip" data-i="7">Startups</button>
+      </div>
+      <div class="bt-deck" id="hero-deck">
+        <button type="button" class="bt-deck__card" data-pos="2" tabindex="-1" aria-hidden="true"></button>
+        <button type="button" class="bt-deck__card" data-pos="1" tabindex="-1" aria-hidden="true"></button>
+        <button type="button" class="bt-deck__card" data-pos="0" aria-label="Show the next question"></button>
+      </div>
+      <p class="visually-hidden" id="deck-live" aria-live="polite"></p>
+      <div class="bt-try__foot">
+        <button type="button" class="bt-try__next" id="deck-next">Next question <span aria-hidden="true">↻</span></button>
+        <a href="#contact" class="bt-link" data-role="student">Ask it in a circle</a>
+      </div>
     </div>
   </header>
 </div>
@@ -362,6 +452,89 @@
 
     chatForm.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
     if (chips) chips.addEventListener('click', (e) => { if (e.target.matches('.chip-q')) ask(e.target.textContent); });
+  })();
+</script>
+<script>
+  // Hero pathways: pre-select the role in the contact form
+  document.querySelectorAll('a[data-role]').forEach((a) => a.addEventListener('click', () => {
+    const sel = document.getElementById('role');
+    if (sel) sel.value = a.dataset.role;
+  }));
+
+  // Hero "What would you ask?" deck. Questions only: no claims about careers.
+  (() => {
+    const FIELDS = [
+      { who: 'a designer', field: 'Design', qs: ['Do I need to be good at drawing?', 'What does a normal workday look like for you?', 'What did you study after Class 12?'] },
+      { who: 'a lawyer', field: 'Law', qs: ['Is it all arguing in court?', 'What do you actually do on a Monday?', 'What do you wish you knew at 15?'] },
+      { who: 'a doctor', field: 'Medicine', qs: ['How many years before you treated patients?', 'What is the hardest part nobody talks about?', 'Would you choose it again?'] },
+      { who: 'an engineer', field: 'Engineering', qs: ['Do engineers code all day?', 'Which subjects actually mattered for your job?', 'What surprised you in your first year?'] },
+      { who: 'a pilot', field: 'Aviation', qs: ['Which subjects should I take in Class 11?', 'What does a week of flying look like?', 'What is the toughest part of training?'] },
+      { who: 'a civil servant', field: 'Civil services', qs: ['How did you prepare, and for how long?', 'What does your day actually involve?', 'What would you tell someone starting now?'] },
+      { who: 'a finance pro', field: 'Finance', qs: ['Is finance just maths?', 'What does your team do all day?', 'Which stream did you take in school?'] },
+      { who: 'a founder', field: 'Startups', qs: ['How did you know your idea was worth it?', 'What does a normal week look like?', 'What would you do differently?'] },
+    ];
+    const word = document.getElementById('hero-word');
+    const chips = [...document.querySelectorAll('.bt-try__chips .bt-chip')];
+    const deck = document.getElementById('hero-deck');
+    const live = document.getElementById('deck-live');
+    const hero = document.querySelector('.bt-hero');
+    if (!word || !deck) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let fi = 4, qi = 0, auto = null, userTouched = false, busy = false;
+
+    const top = () => deck.querySelector('[data-pos="0"]');
+    const paint = (card) => {
+      const f = FIELDS[fi];
+      card.innerHTML = `<small>Ask ${f.who}</small><span>${f.qs[qi % f.qs.length]}</span>`;
+    };
+    const setWord = (text) => {
+      if (reduce) { word.textContent = text; return; }
+      word.classList.add('is-out');
+      setTimeout(() => {
+        word.textContent = text;
+        word.classList.remove('is-out'); word.classList.add('is-in');
+        requestAnimationFrame(() => requestAnimationFrame(() => word.classList.remove('is-in')));
+      }, 220);
+    };
+    const selectField = (i, announce) => {
+      fi = i; qi = 0;
+      chips.forEach((c, k) => c.setAttribute('aria-pressed', String(k === i)));
+      setWord(FIELDS[i].who);
+      paint(top());
+      if (announce) live.textContent = `${FIELDS[i].field}: ${FIELDS[i].qs[0]}`;
+    };
+    const nextQuestion = () => {
+      if (busy) return;
+      qi += 1;
+      const card = top();
+      if (reduce) { paint(card); live.textContent = card.textContent; return; }
+      busy = true;
+      card.classList.add('is-leaving');
+      setTimeout(() => {
+        const cards = [...deck.children];
+        cards.forEach((c) => { const p = +c.dataset.pos; c.dataset.pos = p === 0 ? 2 : p - 1; });
+        card.classList.remove('is-leaving');
+        cards.forEach((c) => { const isTop = c.dataset.pos === '0'; c.tabIndex = isTop ? 0 : -1; c.setAttribute('aria-hidden', String(!isTop)); if (isTop) c.setAttribute('aria-label', 'Show the next question'); else c.removeAttribute('aria-label'); });
+        paint(top());
+        live.textContent = top().textContent;
+        busy = false;
+      }, 320);
+    };
+    const stopAuto = () => { userTouched = true; clearInterval(auto); auto = null; };
+    const startAuto = () => {
+      if (reduce || userTouched || auto) return;
+      auto = setInterval(() => selectField((fi + 1) % FIELDS.length, false), 2800);
+    };
+
+    chips.forEach((c, i) => c.addEventListener('click', () => { stopAuto(); selectField(i, true); }));
+    deck.addEventListener('click', (e) => { if (e.target.closest('[data-pos="0"]')) { stopAuto(); nextQuestion(); } });
+    document.getElementById('deck-next').addEventListener('click', () => { stopAuto(); nextQuestion(); });
+    hero.addEventListener('mouseenter', () => { clearInterval(auto); auto = null; });
+    hero.addEventListener('mouseleave', startAuto);
+    hero.addEventListener('focusin', () => { clearInterval(auto); auto = null; });
+
+    selectField(fi, false);
+    startAuto();
   })();
 </script>
 </body>
